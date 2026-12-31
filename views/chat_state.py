@@ -53,4 +53,7 @@ def save_message(session_id: str, role: str, content: str) -> None:
 
 
 def get_messages(session_id: str) -> list[dict[str, str]]:
-    return st.session_state.db_messages.get(session_id, [])
+    return [
+        dict(message)
+        for message in st.session_state.db_messages.get(session_id, [])
+    ]

@@ -10,6 +10,7 @@ from coach.llm.base import (
     Provider,
     ProviderUnavailableError,
     StreamInterruptedError,
+    provider_error_message,
 )
 from coach.llm.gemini_provider import GeminiProvider
 from coach.llm.groq_provider import GroqProvider
@@ -86,6 +87,8 @@ class ProviderRouter:
                 )
             except MissingKeyError:
                 results[provider.model_name] = "API key missing"
-            except Exception as error:
+            except ProviderUnavailableError as error:
                 results[provider.model_name] = str(error)
+            except Exception as error:
+                results[provider.model_name] = provider_error_message(error)
         return results

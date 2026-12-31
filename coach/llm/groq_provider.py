@@ -12,6 +12,8 @@ from coach.llm.base import (
     InvalidReplyError,
     MissingKeyError,
     ProviderUnavailableError,
+    provider_error_message,
+    pydantic_json_schema,
 )
 
 T = TypeVar("T", bound=BaseModel)
@@ -25,6 +27,7 @@ class GroqProvider:
     def stream(self, messages: list[dict[str, str]]) -> Iterator[str]:
         if not self.api_key:
             raise MissingKeyError("Groq API key is missing.")
+        yielded = False
         try:
             client = Groq(api_key=self.api_key)
             stream = client.chat.completions.create(
@@ -34,7 +37,6 @@ class GroqProvider:
                 reasoning_effort="low",
                 stream=True,
             )
-            yielded = False
             for chunk in stream:
                 if not getattr(chunk, "choices", None):
                     continue
@@ -55,10 +57,10 @@ class GroqProvider:
                 from coach.llm.base import StreamInterruptedError
 
                 raise StreamInterruptedError(
-                    f"{self.model_name} was interrupted."
+                    f"{self.model_name} stream interrupted."
                 ) from error
             raise ProviderUnavailableError(
-                f"{self.model_name} is unavailable."
+                provider_error_message(error)
             ) from error
 
     def structured(
@@ -77,7 +79,14 @@ class GroqProvider:
                     messages=messages,
                     max_completion_tokens=settings.MAX_COMPLETION_TOKENS,
                     reasoning_effort="low",
-                    response_format={"type": "json_object"},
+                    response_format={
+                        "type": "json_schema",
+                        "json_schema": {
+                            "name": schema.__name__,
+                            "strict": True,
+                            "schema": pydantic_json_schema(schema),
+                        },
+                    },
                 )
                 if not response.choices:
                     last_error = InvalidReplyError(
@@ -95,7 +104,9 @@ class GroqProvider:
             except InvalidReplyError:
                 raise
             except Exception as error:
-                last_error = error
+                raise ProviderUnavailableError(
+                    provider_error_message(error)
+                ) from error
         raise InvalidReplyError(
             f"{self.model_name} returned invalid structured data."
         ) from last_error

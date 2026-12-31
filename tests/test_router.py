@@ -1,13 +1,23 @@
 
 from pydantic import BaseModel
 
-from coach.llm.base import ProviderUnavailableError, StreamInterruptedError
+from coach.llm.base import (
+    ProviderUnavailableError,
+    StreamInterruptedError,
+    provider_error_message,
+    pydantic_json_schema,
+)
 from coach.llm.router import ProviderRouter
 from tests.fakes import FakeProvider
 
 
 class StructuredResult(BaseModel):
     value: str
+
+
+class NestedStructuredResult(BaseModel):
+    value: str
+    nested: StructuredResult
 
 
 def collect(router: ProviderRouter) -> str:
@@ -69,3 +79,40 @@ def test_router_raises_when_every_provider_fails():
         pass
     else:
         raise AssertionError("Expected providers unavailable error")
+
+
+def test_provider_error_messages():
+    class StatusError(Exception):
+        status_code = 401
+
+    assert provider_error_message(StatusError()) == "Rejected API key"
+
+    class RateError(Exception):
+        status_code = 429
+
+    assert provider_error_message(RateError()) == "Rate limit reached"
+
+    class ModelError(Exception):
+        status_code = 404
+
+    assert provider_error_message(ModelError()) == "Model not found"
+
+    assert provider_error_message(TimeoutError("Request timed out")) == (
+        "Request timed out"
+    )
+    assert provider_error_message(RuntimeError("unknown")) == (
+        "Provider unavailable"
+    )
+
+
+def test_pydantic_schema_is_strict_and_flat():
+    schema = pydantic_json_schema(NestedStructuredResult)
+    assert "$ref" not in str(schema)
+    assert schema["additionalProperties"] is False
+    assert set(schema["required"]) == {"value", "nested"}
+    assert (
+        schema["properties"]["nested"]["additionalProperties"] is False
+    )
+    assert set(schema["properties"]["nested"]["required"]) == {
+        "value",
+    }
