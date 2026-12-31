@@ -66,3 +66,22 @@ def pick_questions(
     else:
         candidates.sort(key=lambda question: (question.difficulty, str(question.id)))
     return candidates[:count]
+
+
+def lesson_for_question(question: Question) -> str:
+    lesson = question.model_answer.strip().rstrip(".")
+    extension = (
+        " Explain the trade-off, give a concrete example, and state how "
+        "you would verify the decision. Connect the answer to the scale "
+        "and constraints in the question."
+    )
+    lesson = f"{lesson}.{extension}"
+    words = lesson.split()
+    if len(words) > 120:
+        lesson = " ".join(words[:120])
+    elif len(words) < 80:
+        lesson += (
+            " In a mock interview, make the assumptions explicit and separate "
+            "the problem from the method before giving your recommendation."
+        )
+    return lesson
