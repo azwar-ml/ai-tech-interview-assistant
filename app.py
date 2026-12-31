@@ -1,11 +1,18 @@
 import streamlit as st
 from dotenv import load_dotenv
 import chat_db as db
-import llm_router as router
+from coach.llm.base import (
+    InvalidReplyError,
+    MissingKeyError,
+    ProviderUnavailableError,
+    StreamInterruptedError,
+)
+from coach.llm.router import ProviderRouter
 
 load_dotenv()
 st.set_page_config(page_title="AI Interview Coach", page_icon="💻", layout="wide")
 db.init_db()
+router = ProviderRouter()
 
 # ==========================================
 # HARDCODED SYSTEM PROMPTS (VIVA READY)
@@ -42,25 +49,8 @@ def settings_modal():
     st.write("**System Status:**")
     st.caption("Max Output: 1500 Completion Tokens per response")
     if st.button("Check connection", use_container_width=True):
-        try:
-            connection_messages = [{"role": "user", "content": "Reply with exactly: OK"}]
-            connection_stream = router.generate_response(
-                connection_messages,
-                "Reply briefly and follow the user's exact instruction."
-            )
-            connection_text = ""
-            for chunk in connection_stream:
-                if not getattr(chunk, "choices", None):
-                    continue
-                content = getattr(chunk.choices[0].delta, "content", "") or ""
-                if content:
-                    connection_text += content
-            if connection_text:
-                st.success("Connection successful")
-            else:
-                st.error("Connection check returned no text.")
-        except Exception as connection_error:
-            st.error(str(connection_error))
+        for model_name, result in router.health().items():
+            st.write(f"**{model_name}:** {result}")
 
 if "current_session_id" not in st.session_state:
     st.session_state.current_session_id = None
@@ -139,16 +129,22 @@ if st.session_state.current_session_id:
                 raw_system_prompt = INTERVIEW_PERSONAS[st.session_state.persona_name] + "\n\n" + BASE_GUARDRAIL
                 
                 # Pass the raw prompt directly to the router
-                stream = router.generate_response(active_messages, raw_system_prompt)
-                for chunk in stream:
-                    if not getattr(chunk, "choices", None):
-                        continue
-                    content = getattr(chunk.choices[0].delta, 'content', '') or ""
-                    if content:
-                        full_response += content
-                        response_placeholder.markdown(full_response + "▌")
+                stream = router.stream(
+                    [{"role": "system", "content": raw_system_prompt}, *active_messages]
+                )
+                for content in stream:
+                    full_response += content
+                    response_placeholder.markdown(full_response + "▌")
                 
                 response_placeholder.markdown(full_response)
                 db.save_message(st.session_state.current_session_id, "assistant", full_response)
-            except Exception as e:
-                response_placeholder.error(str(e))
+            except MissingKeyError:
+                response_placeholder.error("An AI provider API key is missing.")
+            except StreamInterruptedError:
+                response_placeholder.error("The AI response was interrupted. Please try again.")
+            except InvalidReplyError:
+                response_placeholder.error("The AI returned an invalid reply.")
+            except ProviderUnavailableError:
+                response_placeholder.error("No AI provider is currently available.")
+            except Exception:
+                response_placeholder.error("The AI request could not be completed.")
