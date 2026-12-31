@@ -43,3 +43,36 @@ def test_pooled_score_sums_numerators_and_denominators():
 
 def test_pooled_score_handles_no_maximum():
     assert pooled_score([]) is None
+
+
+def test_mark_segments_prefers_longer_overlapping_quote():
+    from coach.domain.models import Verdict
+    from coach.domain.scoring import mark_segments
+
+    class Check:
+        quote = "I would use LoRA"
+        verdict = Verdict.HIT
+
+    class Longer:
+        quote = "use LoRA for"
+        verdict = Verdict.PARTIAL
+
+    answer = "I would use LoRA for retrieval."
+    segments = mark_segments(answer, [Check(), Longer()])
+    assert "".join(text for text, _ in segments) == answer
+    assert any(kind == "hit" for _, kind in segments)
+
+
+def test_mark_segments_handles_curly_quotes():
+    from coach.domain.models import PointCheck, Verdict
+    from coach.domain.scoring import mark_segments
+
+    answer = "The answer says \u201cvalidation matters\u201d."
+    check = PointCheck(
+        grade_id="00000000-0000-0000-0000-000000000000",
+        key_point="Validation",
+        verdict=Verdict.HIT,
+        quote='"validation matters"',
+    )
+    segments = mark_segments(answer, [check])
+    assert "".join(text for text, _ in segments) == answer

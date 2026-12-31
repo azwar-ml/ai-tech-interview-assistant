@@ -53,6 +53,8 @@ class Question(BaseModel):
     text: str
     model_answer: str
     key_points: list[str]
+    hint: str = ""
+    reviewed: bool = False
     source: str
     source_url: str
     license: str

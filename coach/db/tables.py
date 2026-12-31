@@ -29,6 +29,8 @@ class QuestionRecord(Base):
     text: Mapped[str] = mapped_column(Text, nullable=False)
     model_answer: Mapped[str] = mapped_column(Text, nullable=False)
     key_points: Mapped[list[str]] = mapped_column(JSON, nullable=False)
+    hint: Mapped[str] = mapped_column(Text, nullable=False, default="")
+    reviewed: Mapped[bool] = mapped_column(nullable=False, default=False)
     source: Mapped[str] = mapped_column(String, nullable=False)
     source_url: Mapped[str] = mapped_column(String, nullable=False)
     license: Mapped[str] = mapped_column(String, nullable=False)
