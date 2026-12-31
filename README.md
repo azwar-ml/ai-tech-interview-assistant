@@ -1,21 +1,57 @@
-# 💻 AI Tech Interview Prep Assistant
+# Tech Coach
 
-A production-grade, multi-session chatbot application built using **Streamlit** and the **Hugging Face Serverless Inference API**. This system functions as an interactive Technical Interview Coach, featuring stateful memory tracking, responsive error management, and protective prompt-engineering limits.
+Tech Coach is a Streamlit application for technical interview practice.
+It provides a multi-chat interview interface and will grow into a prepare,
+interview, results, and review loop for software and AI subjects.
 
-## 🚀 Key Architectural Features
+## What exists now
 
-* **Advanced Prompt Engineering:** Utilizes a strict, role-enforced System Prompt setting boundaries for formatting and tone.
-* **Exploit Protection (Anti-Crash Guardrails):** Includes hard tokens constraints (`max_tokens=300`) to physically cut off adversarial loop requests (such as *"count to a million"*), protecting downstream execution context.
-* **Dynamic Multi-Session Storage:** Implements structural dictionary stacks powered by Streamlit Session State and `uuid` markers, allowing users to spin up new chats, switch between topics, or delete specific logs seamlessly.
-* **Graceful API Handling:** All endpoint interactions are safely wrapped inside proactive exception monitors, piping diagnostic feedback cleanly to the UI layer during a failure condition.
+- Six-page Streamlit navigation: Home, Prepare, Interview, Results,
+  Question bank, and Settings.
+- Groq and Gemini provider adapters with automatic failover.
+- Browser-session chat history with create, rename, and delete controls.
+- Pydantic models, SQLAlchemy support, scoring helpers, and health checks.
 
-## 📁 Directory Setup
+## Run on Windows
+
+Python 3.11 or newer is required.
+
+```powershell
+py -m venv venv
+.\venv\Scripts\Activate.ps1
+py -m pip install -r requirements.txt
+py -m streamlit run app.py
+```
+
+Create a `.env` file in the project root for the providers you use:
 
 ```text
-Task6-Chatbot/
-│
-├── .env                # Private Hugging Face access token credential
-├── .gitignore          # Prevents pushing sensitive files (.env) to GitHub
-├── requirements.txt    # Managed application dependencies
-├── app.py              # Single-file full-stack Python script (UI + Logic)
-└── README.md           # Instructional submission document
+GROQ_API_KEY=your_groq_key
+GEMINI_API_KEY=your_gemini_key
+```
+
+## Check providers
+
+```powershell
+py -m scripts.check_api
+```
+
+## Project layout
+
+```text
+app.py                 Streamlit navigation
+views/                 Home, prepare, interview, results, bank, settings
+coach/config.py        Environment settings
+coach/domain/          Pydantic models and scoring
+coach/db/              SQLAlchemy engine, tables and repositories
+coach/llm/             Providers, prompts and router
+coach/viz/theme.py     Plotly theme
+scripts/check_api.py   Provider health script
+tests/                 Scoring, repository, router and page tests
+```
+
+## Not built yet
+
+Prepare, Results, and Question bank are not built. Database-backed interview
+history, grading, charts, voice interview, and the readiness model are also
+not implemented.
