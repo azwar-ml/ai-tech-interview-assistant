@@ -1,5 +1,7 @@
 import streamlit as st
 
+from views import ui
+
 st.set_page_config(
     page_title="Tech Coach",
     page_icon=":material/school:",
@@ -7,16 +9,13 @@ st.set_page_config(
 )
 
 pages = [
-    st.Page("views/home.py", title="Home", icon=":material/home:"),
-    st.Page("views/prepare.py", title="Prepare", icon=":material/menu_book:"),
-    st.Page("views/interview.py", title="Interview", icon=":material/forum:"),
-    st.Page("views/results.py", title="Results", icon=":material/bar_chart:"),
-    st.Page(
-        "views/question_bank.py",
-        title="Question bank",
-        icon=":material/library_books:",
-    ),
-    st.Page("views/settings.py", title="Settings", icon=":material/settings:"),
+    st.Page("views/home.py", title="Home", default=True),
+    st.Page("views/prepare.py", title="Prepare"),
+    st.Page("views/interview.py", title="Interview"),
+    st.Page("views/results.py", title="Results"),
+    st.Page("views/settings.py", title="Settings"),
 ]
 
-st.navigation(pages).run()
+page = st.navigation(pages, position="top")
+ui.apply_style()
+page.run()
