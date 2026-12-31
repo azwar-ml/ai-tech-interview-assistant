@@ -37,12 +37,30 @@ Wait for the user to respond before asking the next question.
 def settings_modal():
     st.write("### Welcome to the AI Tech Interview Coach")
     st.write("This tool is designed to help software engineers practice mock interviews. Select a persona from the sidebar to tailor the questions to your specific domain.")
-    st.info("Your chat history is saved securely in a local database.")
+    st.info("Chats last only for this browser session.")
     st.write("---")
     st.write("**System Status:**")
-    st.success("Primary API: Connected")
-    st.success("Fallback Router: Active")
-    st.caption("Max Output: 300 Tokens per response")
+    st.caption("Max Output: 1500 Completion Tokens per response")
+    if st.button("Check connection", use_container_width=True):
+        try:
+            connection_messages = [{"role": "user", "content": "Reply with exactly: OK"}]
+            connection_stream = router.generate_response(
+                connection_messages,
+                "Reply briefly and follow the user's exact instruction."
+            )
+            connection_text = ""
+            for chunk in connection_stream:
+                if not getattr(chunk, "choices", None):
+                    continue
+                content = getattr(chunk.choices[0].delta, "content", "") or ""
+                if content:
+                    connection_text += content
+            if connection_text:
+                st.success("Connection successful")
+            else:
+                st.error("Connection check returned no text.")
+        except Exception as connection_error:
+            st.error(str(connection_error))
 
 if "current_session_id" not in st.session_state:
     st.session_state.current_session_id = None
@@ -123,6 +141,8 @@ if st.session_state.current_session_id:
                 # Pass the raw prompt directly to the router
                 stream = router.generate_response(active_messages, raw_system_prompt)
                 for chunk in stream:
+                    if not getattr(chunk, "choices", None):
+                        continue
                     content = getattr(chunk.choices[0].delta, 'content', '') or ""
                     if content:
                         full_response += content

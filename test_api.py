@@ -1,42 +1,52 @@
 import os
 from dotenv import load_dotenv
 from groq import Groq
-from huggingface_hub import InferenceClient
+from llm_router import PRIMARY_MODEL, BACKUP_MODEL
 
 # Load the keys from your .env file
 load_dotenv()
-HF_TOKEN = os.getenv("HF_TOKEN")
 GROQ_TOKEN = os.getenv("GROQ_API_KEY")
 
 print("====================================")
 print("🔍 API DIAGNOSTIC TEST")
 print("====================================\n")
 
-# 1. Test Primary API (Hugging Face)
-print("Testing Primary API (Hugging Face - Qwen)...")
+# 1. Test Primary Groq Model
+print(f"Testing Primary Groq Model ({PRIMARY_MODEL})...")
 try:
-    hf_client = InferenceClient(model="Qwen/Qwen2.5-7B-Instruct", token=HF_TOKEN, timeout=15)
-    response = hf_client.chat_completion(
-        messages=[{"role": "user", "content": "Say exactly: 'Hugging Face is working!'"}]
+    groq_client = Groq(api_key=GROQ_TOKEN)
+    response = groq_client.chat.completions.create(
+        model=PRIMARY_MODEL,
+        messages=[{"role": "user", "content": "Say exactly: 'Primary Groq model is working!'"}],
+        max_completion_tokens=1500,
+        reasoning_effort="low"
     )
-    print("✅ SUCCESS! AI said:", response.choices[0].message.content)
+    if response.choices:
+        print("✅ SUCCESS! AI said:", response.choices[0].message.content)
+    else:
+        print("❌ PRIMARY GROQ MODEL RETURNED NO CHOICES")
 except Exception as e:
-    print("❌ HUGGING FACE FAILED!")
+    print("❌ PRIMARY GROQ MODEL FAILED!")
     print(f"Error Details: {e}")
 
 print("\n------------------------------------\n")
 
-# 2. Test Fallback API (Groq)
-print("Testing Fallback API (Groq - Llama 3)...")
+# 2. Test Backup Groq Model
+print(f"Testing Backup Groq Model ({BACKUP_MODEL})...")
 try:
     groq_client = Groq(api_key=GROQ_TOKEN)
     response = groq_client.chat.completions.create(
-        model="llama3-8b-8192",
-        messages=[{"role": "user", "content": "Say exactly: 'Groq is working!'"}]
+        model=BACKUP_MODEL,
+        messages=[{"role": "user", "content": "Say exactly: 'Backup Groq model is working!'"}],
+        max_completion_tokens=1500,
+        reasoning_effort="low"
     )
-    print("✅ SUCCESS! AI said:", response.choices[0].message.content)
+    if response.choices:
+        print("✅ SUCCESS! AI said:", response.choices[0].message.content)
+    else:
+        print("❌ BACKUP GROQ MODEL RETURNED NO CHOICES")
 except Exception as e:
-    print("❌ GROQ FAILED!")
+    print("❌ BACKUP GROQ MODEL FAILED!")
     print(f"Error Details: {e}")
 
 print("\n====================================")
