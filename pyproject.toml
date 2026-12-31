@@ -1,0 +1,16 @@
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+target-version = "py311"
+exclude = [
+    "venv",
+    "app.py",
+    "chat_db.py",
+    "llm_router.py",
+    "test_api.py",
+    "coach/viz/course",
+]
+
+[tool.ruff.lint]
+select = ["E", "F", "I"]

@@ -32,4 +32,4 @@ Python 3.11+, Streamlit (`st.navigation`), Pydantic v2, SQLAlchemy 2, pandas, Pl
 - Commit messages: one plain line, no AI attribution or co-author lines.
 
 ## Check before you finish
-`ruff check .` then `pytest -q`
+`py -m ruff check .` then `py -m pytest -q`

@@ -1,0 +1,1 @@
+"""Interview use case."""
