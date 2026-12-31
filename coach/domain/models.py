@@ -1,8 +1,18 @@
-from datetime import datetime
+from datetime import UTC, datetime
 from enum import Enum
 from uuid import UUID, uuid4
 
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, field_validator
+
+
+def utc_now() -> datetime:
+    return datetime.now(UTC)
+
+
+def ensure_utc(value: datetime) -> datetime:
+    if value.tzinfo is None:
+        return value.replace(tzinfo=UTC)
+    return value.astimezone(UTC)
 
 
 class Track(str, Enum):
@@ -27,7 +37,12 @@ class Verdict(str, Enum):
 class User(BaseModel):
     id: UUID = Field(default_factory=uuid4)
     email: str
-    created_at: datetime = Field(default_factory=datetime.now)
+    created_at: datetime = Field(default_factory=utc_now)
+
+    @field_validator("created_at")
+    @classmethod
+    def normalize_created_at(cls, value: datetime) -> datetime:
+        return ensure_utc(value)
 
 
 class Question(BaseModel):
@@ -48,9 +63,14 @@ class Session(BaseModel):
     user_id: UUID
     track: Track
     mode: Mode
-    started_at: datetime = Field(default_factory=datetime.now)
+    started_at: datetime = Field(default_factory=utc_now)
     ended_at: datetime | None = None
     is_demo: bool = False
+
+    @field_validator("started_at", "ended_at")
+    @classmethod
+    def normalize_session_times(cls, value: datetime | None) -> datetime | None:
+        return ensure_utc(value) if value is not None else None
 
 
 class Answer(BaseModel):
@@ -60,7 +80,12 @@ class Answer(BaseModel):
     text: str
     is_followup: bool = False
     seconds_taken: float = Field(ge=0)
-    created_at: datetime = Field(default_factory=datetime.now)
+    created_at: datetime = Field(default_factory=utc_now)
+
+    @field_validator("created_at")
+    @classmethod
+    def normalize_created_at(cls, value: datetime) -> datetime:
+        return ensure_utc(value)
 
 
 class Grade(BaseModel):

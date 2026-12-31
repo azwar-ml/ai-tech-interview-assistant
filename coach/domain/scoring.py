@@ -1,8 +1,36 @@
+import re
+import unicodedata
+
 from coach.domain.models import Verdict
 
 
+def _normalize_quote_text(text: str) -> str:
+    text = text.replace("\u2018", "'").replace("\u2019", "'")
+    text = text.replace("\u201c", '"').replace("\u201d", '"')
+    text = unicodedata.normalize("NFKC", text).casefold()
+    text = re.sub(r"\s+", " ", text).strip()
+    return text
+
+
+def _strip_edge_punctuation(text: str) -> str:
+    return text.strip(" \t\r\n.,;:!?\"'()[]{}<>")
+
+
 def quote_is_present(answer_text: str, quote: str) -> bool:
-    return bool(quote) and quote in answer_text
+    normalized_quote = _strip_edge_punctuation(_normalize_quote_text(quote))
+    alphanumeric_count = sum(
+        character.isalnum()
+        for character in normalized_quote
+    )
+    if alphanumeric_count < 3:
+        return False
+
+    normalized_answer = _normalize_quote_text(answer_text)
+    if not normalized_quote:
+        return False
+
+    pattern = rf"(?<!\w){re.escape(normalized_quote)}(?!\w)"
+    return re.search(pattern, normalized_answer) is not None
 
 
 def verify_quote_verdict(answer_text: str, quote: str, verdict: Verdict) -> Verdict:

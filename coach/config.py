@@ -6,9 +6,9 @@ class Settings(BaseSettings):
 
     PRIMARY_MODEL: str = "openai/gpt-oss-120b"
     BACKUP_MODEL: str = "openai/gpt-oss-20b"
-    GEMINI_MODEL: str = "gemini-2.5-flash"
+    GEMINI_MODEL: str = "gemini-3.8-flash"
     MAX_COMPLETION_TOKENS: int = 1500
-    DATABASE_URL: str = "sqlite:///chat_history.db"
+    DATABASE_URL: str = "sqlite:///tech_coach.db"
     GROQ_API_KEY: str | None = None
     GEMINI_API_KEY: str | None = None
 

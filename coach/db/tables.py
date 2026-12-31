@@ -1,7 +1,7 @@
 from datetime import datetime
 from uuid import UUID
 
-from sqlalchemy import JSON, Enum, ForeignKey, String, Text
+from sqlalchemy import JSON, DateTime, Enum, ForeignKey, String, Text
 from sqlalchemy.orm import Mapped, mapped_column
 
 from coach.db.engine import Base
@@ -13,7 +13,10 @@ class UserRecord(Base):
 
     id: Mapped[UUID] = mapped_column(primary_key=True)
     email: Mapped[str] = mapped_column(String, nullable=False)
-    created_at: Mapped[datetime] = mapped_column(nullable=False)
+    created_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True),
+        nullable=False,
+    )
 
 
 class QuestionRecord(Base):
@@ -38,8 +41,14 @@ class SessionRecord(Base):
     user_id: Mapped[UUID] = mapped_column(ForeignKey("users.id"), nullable=False)
     track: Mapped[Track] = mapped_column(Enum(Track), nullable=False)
     mode: Mapped[Mode] = mapped_column(Enum(Mode), nullable=False)
-    started_at: Mapped[datetime] = mapped_column(nullable=False)
-    ended_at: Mapped[datetime | None] = mapped_column(nullable=True)
+    started_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True),
+        nullable=False,
+    )
+    ended_at: Mapped[datetime | None] = mapped_column(
+        DateTime(timezone=True),
+        nullable=True,
+    )
     is_demo: Mapped[bool] = mapped_column(nullable=False)
 
 
@@ -55,7 +64,10 @@ class AnswerRecord(Base):
     text: Mapped[str] = mapped_column(Text, nullable=False)
     is_followup: Mapped[bool] = mapped_column(nullable=False)
     seconds_taken: Mapped[float] = mapped_column(nullable=False)
-    created_at: Mapped[datetime] = mapped_column(nullable=False)
+    created_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True),
+        nullable=False,
+    )
 
 
 class GradeRecord(Base):
