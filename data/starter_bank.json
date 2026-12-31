@@ -1,0 +1,142 @@
+[
+  {
+    "track": "Machine Learning and Data Science", "topic": "Overfitting", "difficulty": 1,
+    "text": "Your model scores 99% on training data and 71% on new data. What is happening, and what would you try?",
+    "model_answer": "The model is overfitting: it has learned noise in the training data that does not carry over. I would simplify or regularise it, get more or more varied data, and use cross-validation to choose between the options.",
+    "key_points": ["The large gap between training and new data means overfitting", "The model has learned noise or details that do not generalise", "Reduce complexity or add regularisation", "Use validation or cross-validation to choose the fix"],
+    "hint": "Compare the two scores. What does a large gap tell you?"
+  },
+  {
+    "track": "Machine Learning and Data Science", "topic": "Evaluation", "difficulty": 1,
+    "text": "Only 1% of transactions are fraud, and a model reports 99% accuracy. Why might that be useless?",
+    "model_answer": "A model that always predicts 'not fraud' also gets 99%, so accuracy only reflects the class balance. I would look at precision and recall for the fraud class, and set the threshold from the cost of missed fraud against false alarms.",
+    "key_points": ["Always predicting 'not fraud' would also score 99%", "Accuracy is misleading when classes are imbalanced", "Use precision and recall for the fraud class", "Choose the threshold from the cost of each kind of error"],
+    "hint": "What score would a model get if it never predicted fraud?"
+  },
+  {
+    "track": "Machine Learning and Data Science", "topic": "Data leakage", "difficulty": 2,
+    "text": "What is data leakage? Give an example and explain how you would prevent it.",
+    "model_answer": "Leakage is when training uses information that would not be available at prediction time, which makes test scores look better than real performance. An example is scaling with statistics from the full dataset before splitting. I would split first and fit every preprocessing step on the training part only, ideally inside a pipeline.",
+    "key_points": ["Training uses information that is unavailable at prediction time", "It makes evaluation scores look better than real performance", "Gives a valid example, such as preprocessing before splitting or a column recorded after the outcome", "Split first and fit preprocessing on training data only"],
+    "hint": "Think about what the model knows during training that it would not know in real use."
+  },
+  {
+    "track": "Machine Learning and Data Science", "topic": "Ensembles", "difficulty": 2,
+    "text": "How do random forests and gradient boosting differ, and when would you prefer each?",
+    "model_answer": "A random forest trains many trees independently on random samples and averages them, which mainly reduces variance. Boosting adds trees one after another, each correcting the errors so far, which mainly reduces bias. A forest is a strong baseline with little tuning; boosting is often more accurate but needs careful tuning to avoid overfitting.",
+    "key_points": ["Random forest trees are built independently and averaged", "Boosting builds trees in sequence, each correcting earlier errors", "Forests mainly reduce variance and boosting mainly reduces bias", "Forests need less tuning, while boosting needs care to avoid overfitting"],
+    "hint": "Are the trees built side by side or one after another?"
+  },
+  {
+    "track": "Machine Learning and Data Science", "topic": "Experiments", "difficulty": 3,
+    "text": "An A/B test shows a 2% lift with a p-value of 0.04 after you checked the results every day. Would you launch?",
+    "model_answer": "Not on this alone. Checking daily and stopping when it looks significant inflates the false positive rate, so 0.04 is not really 0.04. I would check the sample size planned in advance, look at the confidence interval and whether 2% matters to the business, and either run to the planned size or use a sequential test.",
+    "key_points": ["Repeated checking inflates the false positive rate", "The test should run to a sample size fixed in advance, or use a sequential method", "Look at the confidence interval, not only the p-value", "Ask whether a 2% lift is large enough to matter in practice"],
+    "hint": "What does looking every day do to the chance of a false alarm?"
+  },
+  {
+    "track": "Generative AI and RAG", "topic": "RAG basics", "difficulty": 1,
+    "text": "What problem does retrieval-augmented generation solve, and what are its main steps?",
+    "model_answer": "A language model only knows its training data and can make things up. RAG finds relevant documents at question time and gives them to the model as context, so answers can use current or private information and cite sources. The steps are to split and embed documents, store them in an index, retrieve the closest chunks for a question, and generate an answer from them.",
+    "key_points": ["Models lack current or private knowledge and can make things up", "Documents are split into chunks, embedded and indexed", "The most relevant chunks are retrieved for each question", "The model answers from the retrieved text, which can be cited"],
+    "hint": "Start with what a model cannot know by itself."
+  },
+  {
+    "track": "Generative AI and RAG", "topic": "Embeddings", "difficulty": 1,
+    "text": "What is an embedding, and why is it useful for search?",
+    "model_answer": "An embedding is a list of numbers that represents the meaning of text, arranged so that similar meanings are close together. Search compares the question's embedding with the documents' embeddings, often with cosine similarity, so it can find a match even when the words differ. It can be weak on exact terms such as product codes, where keyword search helps.",
+    "key_points": ["An embedding is a vector that represents meaning", "Similar meanings sit close together", "Search compares vectors, for example with cosine similarity", "It can match text that uses different words"],
+    "hint": "How could 'car repair' match a page about 'fixing vehicles'?"
+  },
+  {
+    "track": "Generative AI and RAG", "topic": "Debugging RAG", "difficulty": 2,
+    "text": "Your RAG system returns the right documents, but the answers are still wrong. How do you find out why?",
+    "model_answer": "Since retrieval is right, I would focus on generation. I would read the exact prompt sent to the model to check that the relevant passage is really there and not cut off or buried, tell the model to answer only from the context, and test with only the correct passage. Then I would measure faithfulness on a fixed set of questions so I can see if a change helps.",
+    "key_points": ["Separate retrieval problems from generation problems", "Inspect the exact prompt to see that the passage is present and not cut off or buried", "Instruct the model to answer only from the context", "Measure changes on a fixed evaluation set"],
+    "hint": "Retrieval is fine, so what is the model actually being shown?"
+  },
+  {
+    "track": "Generative AI and RAG", "topic": "Fine-tuning", "difficulty": 2,
+    "text": "When would you fine-tune a model instead of using RAG or a better prompt?",
+    "model_answer": "I would try prompting first, because it is the cheapest to change. RAG fits when the problem is missing or changing knowledge. Fine-tuning fits when I need consistent behaviour, such as a style, a format or a narrow task, and I have good examples. It is a poor way to add facts that change, because updating them means training again.",
+    "key_points": ["Try prompting first because it is cheapest to change", "Use RAG when the need is current or private knowledge", "Fine-tune for consistent behaviour, format or a narrow task", "Fine-tuning needs good examples and is poor for facts that change"],
+    "hint": "Is the gap in what the model knows, or in how it behaves?"
+  },
+  {
+    "track": "Generative AI and RAG", "topic": "Evaluation", "difficulty": 3,
+    "text": "How would you prove that a new version of your AI assistant is better before releasing it?",
+    "model_answer": "I would build a fixed test set from real questions, including hard and unsafe ones, and define what good means for each. I would run both versions, score them with automatic checks where possible and a model judge elsewhere, and check that judge against human ratings. I would also compare speed and cost, then release to a small share of users and watch real outcomes.",
+    "key_points": ["Use a fixed test set of realistic questions, including difficult cases", "Compare the old and new versions on the same questions", "Check any model-based judge against human ratings", "Release gradually and monitor quality, speed and cost"],
+    "hint": "What would convince a colleague who does not trust your examples?"
+  },
+  {
+    "track": "System Design", "topic": "Caching", "difficulty": 1,
+    "text": "What does a cache do, and what can go wrong when you add one?",
+    "model_answer": "A cache keeps copies of often-used data somewhere faster, which cuts response time and load on the database. The main risk is stale data, so I need an expiry time or a way to clear entries when the data changes. If many popular entries expire together, the database can also be flooded.",
+    "key_points": ["It keeps often-used data in faster storage", "It reduces response time and database load", "Cached data can become stale", "Needs an expiry time or invalidation when data changes"],
+    "hint": "What happens to the copy when the original changes?"
+  },
+  {
+    "track": "System Design", "topic": "Scaling", "difficulty": 1,
+    "text": "Your web server cannot handle the traffic. Compare your options for scaling it.",
+    "model_answer": "I can scale up with a bigger machine, which is simple but has a limit and leaves a single point of failure. Or I can scale out with more machines behind a load balancer, which grows further and survives a failure, but the servers must not keep user state locally. First I would measure, because the bottleneck may be the database.",
+    "key_points": ["Scaling up means a bigger machine: simple but limited", "Scaling out means more machines behind a load balancer", "Servers should be stateless so any of them can handle a request", "Measure first to find the real bottleneck"],
+    "hint": "One bigger machine, or several?"
+  },
+  {
+    "track": "System Design", "topic": "Queues", "difficulty": 2,
+    "text": "When would you put a message queue between two services?",
+    "model_answer": "When the work does not have to finish before replying to the user, such as sending email or processing video. The queue absorbs bursts and lets the services fail and scale independently. The cost is that results come later, and because a message can be delivered more than once, the consumer must be safe to repeat.",
+    "key_points": ["For work that can happen after the user gets a reply", "It absorbs bursts of traffic", "It lets services fail or scale independently", "Messages may arrive more than once, so processing must be idempotent"],
+    "hint": "Does the user need to wait for this work?"
+  },
+  {
+    "track": "System Design", "topic": "Consistency", "difficulty": 2,
+    "text": "Explain the trade-off between consistency and availability, with an example of each choice.",
+    "model_answer": "When a network fault splits a distributed system, it must either refuse some requests to stay correct or keep answering with data that may be out of date. A bank transfer should choose consistency, because a wrong balance is worse than an error. A like counter can choose availability and catch up later.",
+    "key_points": ["The choice is forced when a network partition happens", "Consistency means refusing requests rather than returning wrong data", "Availability means answering with data that may be out of date", "Gives a sensible example of each, such as payments and like counts"],
+    "hint": "Two data centres lose contact. Should each keep answering?"
+  },
+  {
+    "track": "System Design", "topic": "Rate limiting", "difficulty": 3,
+    "text": "Design a rate limiter for a public API that runs on many servers.",
+    "model_answer": "I would identify callers by API key and use a token bucket, which allows short bursts but limits the average rate. Counts must be shared, so I would keep them in a fast store such as Redis and update them atomically to avoid races. Over the limit I would return status 429 with a retry time, and I would decide in advance whether to allow or block requests if the store is down.",
+    "key_points": ["Names an algorithm, such as token bucket or sliding window, and why", "Counts must be shared between servers, for example in Redis", "Updates must be atomic to avoid race conditions", "Returns 429 with a retry time, and plans for the store being down"],
+    "hint": "If each server counts alone, what can a caller get away with?"
+  },
+  {
+    "track": "SQL and Python", "topic": "Joins", "difficulty": 1,
+    "text": "What is the difference between an inner join and a left join? When does it matter?",
+    "model_answer": "An inner join keeps only rows that match in both tables. A left join keeps every row of the left table and fills in NULL where there is no match. It matters when missing matches carry meaning, such as listing all customers including those with no orders.",
+    "key_points": ["Inner join keeps only rows that match in both tables", "Left join keeps every row from the left table", "Unmatched columns are filled with NULL", "Gives a case where the missing rows matter, such as customers with no orders"],
+    "hint": "What happens to a customer who has never ordered?"
+  },
+  {
+    "track": "SQL and Python", "topic": "Data structures", "difficulty": 1,
+    "text": "In Python, when would you use a dictionary or a set instead of a list?",
+    "model_answer": "When I need fast lookups. Checking whether a value is in a list looks at items one by one, so it is O(n). Sets and dictionaries use hashing, so it is O(1) on average. A set stores unique values and a dictionary maps keys to values. The items must be hashable, and a list is still right when order and duplicates matter.",
+    "key_points": ["Searching a list is O(n)", "Set and dictionary lookups are O(1) on average, using hashing", "A set holds unique values and a dictionary maps keys to values", "A list is right when position or duplicates matter"],
+    "hint": "How does Python check whether an item is in a list?"
+  },
+  {
+    "track": "SQL and Python", "topic": "Indexes", "difficulty": 2,
+    "text": "A query on a large table is slow. How do you decide whether an index would help?",
+    "model_answer": "I would read the query plan to see whether it scans the whole table. An index helps when the query filters, joins or sorts on a column and returns a small share of the rows. It costs disk space and slows inserts and updates, and it gives little on columns with few distinct values. After adding it I would check the plan again to confirm it is used.",
+    "key_points": ["Read the query plan to look for a full table scan", "An index helps when filtering, joining or sorting on selective columns", "It costs space and slows writes", "Check the plan or timing again afterwards"],
+    "hint": "How can you see what the database is actually doing?"
+  },
+  {
+    "track": "SQL and Python", "topic": "Aggregation", "difficulty": 2,
+    "text": "What is the difference between WHERE and HAVING, and between GROUP BY and a window function?",
+    "model_answer": "WHERE filters rows before grouping, and HAVING filters groups after aggregation. GROUP BY collapses each group into one row. A window function calculates across related rows but keeps every row, which suits rankings and running totals.",
+    "key_points": ["WHERE filters rows before grouping", "HAVING filters groups after aggregation", "GROUP BY returns one row per group", "A window function keeps every row, for example for ranks or running totals"],
+    "hint": "How many rows come back in each case?"
+  },
+  {
+    "track": "SQL and Python", "topic": "Large files", "difficulty": 3,
+    "text": "You need the ten most frequent IP addresses in a 50 GB log file, on a laptop with 8 GB of memory. How do you do it?",
+    "model_answer": "I would read the file line by line with a generator, so it is never all in memory, and count addresses in a dictionary. Then a heap of size ten finds the largest counts without sorting everything. If there were too many distinct addresses to fit, I would split lines into files by a hash of the address, so each address lands in one file, count each file separately and combine the results.",
+    "key_points": ["Stream the file line by line instead of loading it", "Count with a dictionary, which depends on distinct addresses and not file size", "Use a heap to find the top ten without a full sort", "If the counts do not fit, partition by a hash of the address and combine"],
+    "hint": "Which is the memory problem: the file, or the counts?"
+  }
+]

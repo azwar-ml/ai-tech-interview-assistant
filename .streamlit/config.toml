@@ -1,2 +1,20 @@
 [theme]
 base = "light"
+primaryColor = "#0072B2"
+backgroundColor = "#FFFFFF"
+secondaryBackgroundColor = "#EEF3F7"
+textColor = "#16202E"
+borderColor = "#CBD5DF"
+linkColor = "#005F94"
+baseRadius = "6px"
+baseFontSize = 16
+font = "'Schibsted Grotesk':https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400..700&display=swap, sans-serif"
+headingFont = "'Schibsted Grotesk', sans-serif"
+headingFontSizes = ["2.5rem", "1.5rem", "1.125rem"]
+headingFontWeights = [650, 600, 600]
+metricValueFontSize = "2rem"
+metricValueFontWeight = 600
+chartCategoricalColors = ["#0072B2", "#D55E00", "#009E73", "#CC79A7"]
+
+[client]
+toolbarMode = "minimal"

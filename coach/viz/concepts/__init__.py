@@ -1,1 +1,1 @@
-"""Interactive figure concepts."""
+"""Interactive concept figures."""

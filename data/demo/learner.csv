@@ -1,0 +1,96 @@
+session_number,date,period,topic,difficulty,points,max_points
+3,2026-01-03,before,System Design,1,0,8
+13,2026-01-13,after,SQL and Python,3,8,8
+1,2026-01-01,before,Machine Learning and Data Science,3,8,8
+11,2026-01-11,after,Machine Learning and Data Science,3,8,8
+9,2026-01-09,before,Machine Learning and Data Science,2,8,8
+4,2026-01-04,before,System Design,2,0,8
+17,2026-01-17,after,Machine Learning and Data Science,1,0,8
+12,2026-01-12,after,SQL and Python,1,8,8
+2,2026-01-02,before,Machine Learning and Data Science,1,0,8
+19,2026-01-19,after,Machine Learning and Data Science,2,8,8
+15,2026-01-15,after,System Design,1,0,8
+7,2026-01-07,before,System Design,3,0,8
+4,2026-01-04,before,System Design,1,8,8
+2,2026-01-02,before,SQL and Python,1,8,8
+10,2026-01-10,before,Machine Learning and Data Science,2,0,8
+11,2026-01-11,after,SQL and Python,3,8,8
+11,2026-01-11,after,SQL and Python,3,8,8
+11,2026-01-11,after,SQL and Python,1,0,8
+6,2026-01-06,before,SQL and Python,3,8,8
+13,2026-01-13,after,SQL and Python,1,8,8
+19,2026-01-19,after,SQL and Python,2,8,8
+5,2026-01-05,before,Machine Learning and Data Science,1,8,8
+13,2026-01-13,after,System Design,1,0,8
+3,2026-01-03,before,System Design,3,8,8
+11,2026-01-11,after,Machine Learning and Data Science,2,8,8
+17,2026-01-17,after,SQL and Python,3,8,8
+14,2026-01-14,after,SQL and Python,2,8,8
+6,2026-01-06,before,System Design,2,0,8
+14,2026-01-14,after,SQL and Python,3,0,8
+1,2026-01-01,before,Machine Learning and Data Science,2,0,8
+2,2026-01-02,before,System Design,2,8,8
+14,2026-01-14,after,Machine Learning and Data Science,3,0,8
+12,2026-01-12,after,Machine Learning and Data Science,3,0,8
+9,2026-01-09,before,System Design,3,0,8
+4,2026-01-04,before,SQL and Python,1,0,8
+16,2026-01-16,after,SQL and Python,1,8,8
+15,2026-01-15,after,SQL and Python,2,8,8
+13,2026-01-13,after,Machine Learning and Data Science,1,8,8
+1,2026-01-01,before,System Design,3,0,8
+16,2026-01-16,after,Machine Learning and Data Science,2,0,8
+10,2026-01-10,before,System Design,1,0,8
+7,2026-01-07,before,SQL and Python,3,8,8
+3,2026-01-03,before,Machine Learning and Data Science,1,2,8
+5,2026-01-05,before,System Design,3,0,8
+8,2026-01-08,before,System Design,2,8,8
+13,2026-01-13,after,SQL and Python,3,0,8
+9,2026-01-09,before,System Design,1,0,8
+7,2026-01-07,before,System Design,2,0,8
+5,2026-01-05,before,System Design,2,8,8
+5,2026-01-05,before,System Design,1,0,8
+15,2026-01-15,after,SQL and Python,3,8,8
+3,2026-01-03,before,System Design,1,8,8
+4,2026-01-04,before,Machine Learning and Data Science,2,8,8
+18,2026-01-18,after,SQL and Python,2,8,8
+1,2026-01-01,before,System Design,3,0,8
+8,2026-01-08,before,Machine Learning and Data Science,1,8,8
+19,2026-01-19,after,SQL and Python,1,0,8
+1,2026-01-01,before,System Design,3,0,8
+5,2026-01-05,before,SQL and Python,1,8,8
+11,2026-01-11,after,System Design,3,7,8
+16,2026-01-16,after,SQL and Python,3,8,8
+14,2026-01-14,after,SQL and Python,3,0,8
+18,2026-01-18,after,Machine Learning and Data Science,1,4,8
+16,2026-01-16,after,SQL and Python,1,8,8
+14,2026-01-14,after,System Design,3,0,8
+8,2026-01-08,before,SQL and Python,1,0,8
+10,2026-01-10,before,SQL and Python,1,8,8
+1,2026-01-01,before,SQL and Python,1,8,8
+17,2026-01-17,after,SQL and Python,2,8,8
+8,2026-01-08,before,System Design,3,0,8
+12,2026-01-12,after,System Design,2,8,8
+3,2026-01-03,before,SQL and Python,1,8,8
+2,2026-01-02,before,System Design,2,0,8
+9,2026-01-09,before,SQL and Python,3,8,8
+7,2026-01-07,before,System Design,3,2,8
+10,2026-01-10,before,System Design,3,8,8
+6,2026-01-06,before,Machine Learning and Data Science,1,0,8
+18,2026-01-18,after,SQL and Python,2,8,8
+18,2026-01-18,after,SQL and Python,3,8,8
+17,2026-01-17,after,SQL and Python,1,8,8
+6,2026-01-06,before,System Design,2,8,8
+12,2026-01-12,after,SQL and Python,3,3,8
+8,2026-01-08,before,System Design,3,8,8
+4,2026-01-04,before,System Design,3,8,8
+12,2026-01-12,after,SQL and Python,3,0,8
+6,2026-01-06,before,System Design,1,0,8
+15,2026-01-15,after,SQL and Python,2,8,8
+11,2026-01-11,after,SQL and Python,2,8,8
+19,2026-01-19,after,SQL and Python,1,8,8
+2,2026-01-02,before,System Design,1,8,8
+2,2026-01-02,before,Machine Learning and Data Science,2,8,8
+13,2026-01-13,after,SQL and Python,2,8,8
+12,2026-01-12,after,SQL and Python,2,8,8
+15,2026-01-15,after,Machine Learning and Data Science,2,8,8
+7,2026-01-07,before,Machine Learning and Data Science,2,8,8
