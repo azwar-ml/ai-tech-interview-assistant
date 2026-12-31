@@ -1,16 +1,18 @@
 # Tech Coach
 
-Tech Coach is a Streamlit application for technical interview practice.
-It provides a multi-chat interview interface and will grow into a prepare,
-interview, results, and review loop for software and AI subjects.
+Tech Coach is a Streamlit app for technical interview practice.
+It provides a mock interview, evidence behind marks, a prepare page,
+and an honest results dashboard.
 
 ## What exists now
 
-- Six-page Streamlit navigation: Home, Prepare, Interview, Results,
-  Question bank, and Settings.
-- Groq and Gemini provider adapters with automatic failover.
-- Browser-session chat history with create, rename, and delete controls.
-- Pydantic models, SQLAlchemy support, scoring helpers, and health checks.
+- Home, Prepare, Interview, Results, and Settings pages.
+- Groq and Gemini providers with before-first-text failover.
+- Mock interviews with five starter questions and skipped answers.
+- Evidence quotes, key-point marks, and retry for invalid quotes.
+- Browser-session chat and finished interview results.
+- A demo learner dashboard and interactive preparation figures.
+- Real provider and marking health checks.
 
 ## Run on Windows
 
@@ -23,7 +25,7 @@ py -m pip install -r requirements.txt
 py -m streamlit run app.py
 ```
 
-Create a `.env` file in the project root for the providers you use:
+Create a private `.env` file in the project root if you have provider keys:
 
 ```text
 GROQ_API_KEY=your_groq_key
@@ -40,18 +42,20 @@ py -m scripts.check_api
 
 ```text
 app.py                 Streamlit navigation
-views/                 Home, prepare, interview, results, bank, settings
+views/                 Home, Prepare, Interview, Results, Settings
 coach/config.py        Environment settings
 coach/domain/          Pydantic models and scoring
 coach/db/              SQLAlchemy engine, tables and repositories
+coach/bank/            Starter question loading
+coach/services/        Grading and analytics
 coach/llm/             Providers, prompts and router
-coach/viz/theme.py     Plotly theme
-scripts/check_api.py   Provider health script
-tests/                 Scoring, repository, router and page tests
+coach/viz/             Charts and interactive figures
+scripts/check_api.py   Provider and marking health
+tests/                 Scoring, bank, provider and page tests
 ```
 
-## Not built yet
+## Still to come
 
-Prepare, Results, and Question bank are not built. Database-backed interview
-history, grading, charts, voice interview, and the readiness model are also
-not implemented.
+- A full reviewed question bank
+- Sign-in and persistent accounts
+- Voice interviews
